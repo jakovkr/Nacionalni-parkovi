@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Nacionalni parkovi Hrvatske - Projekt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">HR Priroda 🌲</div>
+        <ul class="nav-links">
+            <li><a href="#pocetna">Početna</a></li>
+            <li><a href="#o-nama">O fenomenu</a></li>
+            <li><a href="#parkovi">Popis parkova</a></li>
+            <li><a href="#galerija">Galerija</a></li>
+        </ul>
+        <button id="theme-toggle">🌙</button>
+    </nav>
+
+    <header id="pocetna" class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1>Nacionalna blaga Hrvatske</h1>
+                <p>Od planinskih vrhova Velebita do modrih dubina Mljeta.</p>
+                <a href="#parkovi" class="btn-primary">Istraži lokacije</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="o-nama" class="about-section container">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1504297050568-910d24c426d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Planinar">
+            </div>
+            <div class="about-text">
+                <h2>Zašto posjetiti naše parkove?</h2>
+                <p>Hrvatska ima 8 nacionalnih parkova koji pokrivaju 7,5% teritorija zemlje. To su područja iznimne prirodne ljepote, znanstvene i kulturne vrijednosti.</p>
+                <p>Kao studenti zaštite okoliša, cilj nam je promovirati:</p>
+                <ul>
+                    <li>🌱 Očuvanje bioraznolikosti</li>
+                    <li>💧 Zaštitu krških voda</li>
+                    <li>🐻 Suživot s divljim životinjama</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="parkovi" class="bg-light">
+            <div class="container">
+                <h2 class="section-title">Popis Nacionalnih Parkova</h2>
+                <div class="cards-grid">
+                    
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1574786208009-8260df97e26e?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Plitvička jezera</h3>
+                            <p>Naš najpoznatiji park pod UNESCO zaštitom. Sastoji se od 16 jezera povezanih slapovima.</p>
+                            <p class="card-price">🎫 30€ po osobi</p>
+                            <button onclick="info('Plitvice')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('Plitvička jezera', 30)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1549282362-e6e236149a44?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Krka</h3>
+                            <p>Fenomen krške hidrografije. Poznat po sedrenim barijerama i Skradinskom buku.</p>
+                            <p class="card-price">🎫 25€ po osobi</p>
+                            <button onclick="info('Krka')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Krka', 25)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1554160408-7a6b2829280d?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Kornati</h3>
+                            <p>Najrazvedenija otočna skupina u Sredozemlju. "Kameni biseri" Jadrana.</p>
+                            <p class="card-price">🎫 40€ po osobi</p>
+                            <button onclick="info('Kornati')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Kornati', 40)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1572979603014-94c65774a3b7?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Mljet</h3>
+                            <p>Najzeleniji otok. Poznat po Velikom i Malom jezeru te benediktinskom samostanu.</p>
+                            <p class="card-price">🎫 35€ po osobi</p>
+                            <button onclick="info('Mljet')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Mljet', 35)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1552339589-9e8a82087612?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Paklenica</h3>
+                            <p>Alpinistički centar Hrvatske. Kanjoni Velike i Male Paklenice urezani u Velebit.</p>
+                            <p class="card-price">🎫 20€ po osobi</p>
+                            <button onclick="info('Paklenica')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Paklenica', 20)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Sjeverni Velebit</h3>
+                            <p>Planinska divljina. Dom Velebitskog botaničkog vrta i Zavižana.</p>
+                            <p class="card-price">🎫 18€ po osobi</p>
+                            <button onclick="info('Sjeverni Velebit')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Sjeverni Velebit', 18)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Risnjak</h3>
+                            <p>Šumovito planinsko područje u Gorskom kotaru, dom risa, medvjeda i vuka.</p>
+                            <p class="card-price">🎫 22€ po osobi</p>
+                            <button onclick="info('Risnjak')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Risnjak', 22)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1565618413156-3b2d7fc31f4e?w=500');"></div>
+                        <div class="card-body">
+                            <h3>NP Brijuni</h3>
+                            <p>Otočje uz zapadnu obalu Istre. Spoj bogate povijesti i safari parka.</p>
+                            <p class="card-price">🎫 38€ po osobi</p>
+                            <button onclick="info('Brijuni')" class="btn-info">Detaljnije</button>
+                            <button onclick="openTicketModal('NP Brijuni', 38)" class="btn-buy">🛒 Kupi kartu</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="galerija" class="container">
+            <h2 class="section-title">Galerija posjetitelja</h2>
+            <div class="gallery-grid">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400" alt="Priroda 1">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400" alt="Priroda 2">
+                <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=400" alt="Priroda 3">
+                <img src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=400" alt="Priroda 4">
+            </div>
+        </section>
+
+        <!-- MODAL ZA KUPOVINU KARATA -->
+        <div id="ticket-modal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2>Kupi kartu za <span id="park-name"></span></h2>
+                <form id="ticket-form">
+                    <div class="form-group">
+                        <label for="visitor-name">Ime i prezime:</label>
+                        <input type="text" id="visitor-name" name="visitor-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitor-email">Email:</label>
+                        <input type="email" id="visitor-email" name="visitor-email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitor-phone">Telefon:</label>
+                        <input type="tel" id="visitor-phone" name="visitor-phone" pattern="[0-9+\s\-()]+" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visit-date">Datum posjetite:</label>
+                        <input type="date" id="visit-date" name="visit-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticket-quantity">Broj karata:</label>
+                        <input type="number" id="ticket-quantity" name="ticket-quantity" min="1" max="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="student-discount" name="student-discount">
+                            Studentska popust (50%) - trebam validu iksustreladu
+                        </label>
+                    </div>
+
+                    <div class="price-summary">
+                        <p>Cijena po karti: <strong id="unit-price">30€</strong></p>
+                        <p>Ukupno: <strong id="total-price">30€</strong></p>
+                    </div>
+
+                    <button type="submit" class="btn-pay">💳 Plati sada</button>
+                    <button type="button" class="btn-cancel" onclick="closeTicketModal()">Odustani</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p> Jakov Kraljević | 2026. Sva prava pridržana</p>
+            
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
